@@ -18,11 +18,27 @@ Open `index.html` in a modern browser, or serve the repository with any static w
 │   ├── window-manager.js
 │   ├── apps.js
 │   └── desktop.js
-└── docs/
-    └── linux-runtime.md
+├── docs/
+│   └── linux-runtime.md
+├── tests/
+│   └── filesystem.test.mjs
+└── .github/
+    └── workflows/
+        └── validate.yml
 ```
 
-## Validation\n\nWith Node.js 22 or newer, run the JavaScript syntax checks and virtual filesystem regression tests:\n\n```sh\nfor file in js/*.js; do node --check "$file"; done\nnode --test tests/*.test.mjs\n```\n\nGitHub Actions runs the same checks on pushes and pull requests.\n\n## Desktop features
+## Validation
+
+With Node.js 22 or newer, run the JavaScript syntax checks and virtual filesystem regression tests:
+
+```sh
+for file in js/*.js; do node --check "$file"; done
+node --test tests/*.test.mjs
+```
+
+GitHub Actions runs the same checks on pushes and pull requests.
+
+## Desktop features
 
 - Ubuntu-inspired wallpaper, top panel, dock, Activities overview, app search, and four virtual workspaces
 - Movable, resizable, minimizable, and maximizable application windows
