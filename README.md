@@ -36,7 +36,7 @@ for file in js/*.js; do node --check "$file"; done
 node --test tests/*.test.mjs
 ```
 
-GitHub Actions runs the same checks on pushes and pull requests.
+GitHub Actions runs the same checks on pushes and pull requests. These automated checks do not replace a manual browser smoke test; test the desktop interactions on both desktop and mobile browsers before public deployment.
 
 ## Desktop features
 
