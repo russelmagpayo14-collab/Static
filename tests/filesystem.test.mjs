@@ -77,9 +77,9 @@ test("restore conflicts do not partially mutate the filesystem", () => {
   fs.trash("/home/guest/folder");
   const [item] = fs.listTrash();
   fs.mkdir("/home/guest/folder");
-  const before = fs.dirs.slice();
+  const before = Array.from(fs.dirs);
   assert.throws(() => fs.restoreTrash(item.id), /already exists|overwrite/);
-  assert.deepEqual(fs.dirs, before);
+  assert.deepEqual(Array.from(fs.dirs), before);
 });
 
 test("rejects moving or copying a directory into itself", () => {
