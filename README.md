@@ -1,6 +1,6 @@
 # WebOS 0.10
 
-WebOS is an Ubuntu/GNOME-inspired desktop environment that runs in a modern browser. Version 0.10 continues the modular HTML, CSS, and JavaScript architecture and preserves the existing desktop applications and browser-stored virtual filesystem.
+WebOS is an Ubuntu/GNOME-inspired desktop environment that runs in a modern browser. Version 0.10 keeps the modular HTML, CSS, and JavaScript architecture while expanding the desktop shell, virtual filesystem, simulated terminal, settings, and session controls.
 
 ## Run locally
 
@@ -13,25 +13,29 @@ Open `index.html` in a modern browser, or serve the repository with any static w
 ├── index.html
 ├── css/
 │   └── desktop.css
-└── js/
-    ├── filesystem.js
-    ├── window-manager.js
-    ├── apps.js
-    └── desktop.js
+├── js/
+│   ├── filesystem.js
+│   ├── window-manager.js
+│   ├── apps.js
+│   └── desktop.js
+└── docs/
+    └── linux-runtime.md
 ```
 
-## Included features
+## Desktop features
 
-- Ubuntu-inspired desktop wallpaper, top panel, dock, Activities overview, and application grid
+- Ubuntu-inspired wallpaper, top panel, dock, Activities overview, app search, and four virtual workspaces
 - Movable, resizable, minimizable, and maximizable application windows
-- Virtual Files app with home folders and persistent browser storage
-- Terminal with a simulated Linux-style shell and filesystem commands
+- Files app with single-click selection, double-click open, create, rename, copy, move, properties, and Move to Trash
+- Persistent Trash with restore and empty actions
+- Browser-stored virtual filesystem with existing `webos.v2` storage preserved for upgrade compatibility
+- Expanded simulated terminal with quoted paths, history, file operations, search, text utilities, and file information commands
 - Text editor with Save and Save As
-- Settings sections for appearance, display, network, users, and About
+- Functional Personalization, Display, Network, and Users settings
 - System Monitor with simulated session metrics
 - Calculator, Calendar, Web Browser, and App Center
-- Lock screen, quick system menu, and keyboard shortcuts
-- Files open on double-click, avoiding accidental launches during single-click selection
+- Notification center, lock screen, restart, and power-off / power-on session controls
+- Keyboard shortcuts
 
 ## Keyboard shortcuts
 
@@ -39,25 +43,23 @@ Open `index.html` in a modern browser, or serve the repository with any static w
 - Escape: close the open overview or system menu
 - F1: open About WebOS
 
-## v0.10 development milestones
+## v0.10 milestone progress
 
-The release roadmap is being completed in this order while retaining existing features:
-
-1. Version alignment, code audit, and regression fixes
-2. GNOME-style Activities overview and workspace support
-3. Files improvements: operations, Trash, and file properties
-4. More capable simulated Linux shell
-5. Functional desktop Settings
-6. Notifications, session controls, and power behavior
-7. Architecture and feasibility work for an isolated Linux environment
-
-Milestones that require a backend or isolated execution service are not represented as working features in this static release.
+| Milestone | Status |
+|---|---|
+| Version alignment, code audit, and regression fixes | Completed |
+| GNOME-style Activities overview and virtual workspaces | Implemented |
+| Files operations, Trash, and file properties | Implemented |
+| Expanded simulated Linux shell | Implemented |
+| Functional desktop Settings | Implemented |
+| Notifications and session controls | Implemented |
+| Secure isolated Linux runtime architecture | Documented; backend not deployed |
 
 ## Important limitations
 
 WebOS is a browser-based desktop simulation, **not Ubuntu and not a real Linux distribution**. Its filesystem is virtual and stored in browser local storage. Terminal commands are implemented in JavaScript and do not execute native Linux binaries. System resource values are simulated. The Web Browser app may not display sites that block iframe embedding.
 
-A real-Linux environment requires a securely isolated server-side container and a backend service.
+A real Linux shell requires a separate, securely isolated container or microVM service, authenticated terminal streaming, resource quotas, and session cleanup. See [docs/linux-runtime.md](docs/linux-runtime.md). Do not expose arbitrary host-shell execution from a static site.
 
 ## Publish with GitHub Pages
 
