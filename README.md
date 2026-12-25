@@ -22,7 +22,7 @@ Open `index.html` in a modern browser, or serve the repository with any static w
     └── linux-runtime.md
 ```
 
-## Desktop features
+## Validation\n\nWith Node.js 22 or newer, run the JavaScript syntax checks and virtual filesystem regression tests:\n\n```sh\nfor file in js/*.js; do node --check "$file"; done\nnode --test tests/*.test.mjs\n```\n\nGitHub Actions runs the same checks on pushes and pull requests.\n\n## Desktop features
 
 - Ubuntu-inspired wallpaper, top panel, dock, Activities overview, app search, and four virtual workspaces
 - Movable, resizable, minimizable, and maximizable application windows
