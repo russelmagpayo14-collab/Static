@@ -40,7 +40,7 @@ GitHub Actions runs the same checks on pushes and pull requests.
 
 ## Desktop features
 
-- Ubuntu-inspired wallpaper, top panel, dock, Activities overview, app search, and four virtual workspaces
+- Ubuntu-inspired wallpaper, top panel, dock, Activities overview, app and file search, and four virtual workspaces
 - Movable, resizable, minimizable, and maximizable application windows
 - Files app with single-click selection, double-click open, create, rename, copy, move, properties, and Move to Trash
 - Persistent Trash with restore and empty actions
